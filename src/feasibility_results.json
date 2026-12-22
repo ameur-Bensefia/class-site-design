@@ -41,7 +41,7 @@
     "new_site": 0.7011111111111111,
     "new_site_A_vs_B": 0.865
    },
-   "Anchor transform + adversary (proposed)": {
+   "Anchor transform + adversary": {
     "factual": 0.6822222222222223,
     "counterfactual": 0.5911111111111111,
     "cf_A_vs_B": 0.7966666666666666,
@@ -97,7 +97,7 @@
     "new_site": 0.3544444444444445,
     "new_site_A_vs_B": 0.5216666666666667
    },
-   "Anchor transform + adversary (proposed)": {
+   "Anchor transform + adversary": {
     "factual": 0.6144444444444445,
     "counterfactual": 0.6122222222222223,
     "cf_A_vs_B": 0.8266666666666667,
@@ -153,7 +153,7 @@
     "new_site": 0.5666666666666667,
     "new_site_A_vs_B": 0.7949999999999999
    },
-   "Anchor transform + adversary (proposed)": {
+   "Anchor transform + adversary": {
     "factual": 0.6566666666666666,
     "counterfactual": 0.581111111111111,
     "cf_A_vs_B": 0.7849999999999999,
@@ -209,7 +209,7 @@
     "new_site": 0.45999999999999996,
     "new_site_A_vs_B": 0.5283333333333333
    },
-   "Anchor transform + adversary (proposed)": {
+   "Anchor transform + adversary": {
     "factual": 0.6277777777777778,
     "counterfactual": 0.5755555555555556,
     "cf_A_vs_B": 0.7866666666666666,
@@ -265,7 +265,7 @@
     "new_site": 0.4444444444444445,
     "new_site_A_vs_B": 0.6033333333333334
    },
-   "Anchor transform + adversary (proposed)": {
+   "Anchor transform + adversary": {
     "factual": 0.6638888888888889,
     "counterfactual": 0.57,
     "cf_A_vs_B": 0.75,
@@ -321,7 +321,7 @@
     "new_site": 0.44,
     "new_site_A_vs_B": 0.6666666666666667
    },
-   "Anchor transform + adversary (proposed)": {
+   "Anchor transform + adversary": {
     "factual": 0.6499999999999999,
     "counterfactual": 0.6188888888888889,
     "cf_A_vs_B": 0.7983333333333333,
@@ -377,7 +377,7 @@
     "new_site": 0.4977777777777777,
     "new_site_A_vs_B": 0.5
    },
-   "Anchor transform + adversary (proposed)": {
+   "Anchor transform + adversary": {
     "factual": 0.6455555555555557,
     "counterfactual": 0.5905555555555556,
     "cf_A_vs_B": 0.7966666666666666,
@@ -433,7 +433,7 @@
     "new_site": 0.3811111111111111,
     "new_site_A_vs_B": 0.5283333333333333
    },
-   "Anchor transform + adversary (proposed)": {
+   "Anchor transform + adversary": {
     "factual": 0.66,
     "counterfactual": 0.5711111111111111,
     "cf_A_vs_B": 0.7666666666666666,
@@ -489,7 +489,7 @@
     "new_site": 0.5044444444444445,
     "new_site_A_vs_B": 0.7933333333333333
    },
-   "Anchor transform + adversary (proposed)": {
+   "Anchor transform + adversary": {
     "factual": 0.6583333333333333,
     "counterfactual": 0.5427777777777778,
     "cf_A_vs_B": 0.77,
@@ -545,7 +545,7 @@
     "new_site": 0.4988888888888889,
     "new_site_A_vs_B": 0.6833333333333333
    },
-   "Anchor transform + adversary (proposed)": {
+   "Anchor transform + adversary": {
     "factual": 0.6455555555555555,
     "counterfactual": 0.5827777777777778,
     "cf_A_vs_B": 0.7949999999999999,
@@ -601,7 +601,7 @@
     "new_site": 0.5499999999999999,
     "new_site_A_vs_B": 0.7666666666666666
    },
-   "Anchor transform + adversary (proposed)": {
+   "Anchor transform + adversary": {
     "factual": 0.6655555555555556,
     "counterfactual": 0.5950000000000001,
     "cf_A_vs_B": 0.8,
@@ -657,7 +657,7 @@
     "new_site": 0.41111111111111104,
     "new_site_A_vs_B": 0.6416666666666667
    },
-   "Anchor transform + adversary (proposed)": {
+   "Anchor transform + adversary": {
     "factual": 0.6416666666666667,
     "counterfactual": 0.5988888888888889,
     "cf_A_vs_B": 0.8,
@@ -713,7 +713,7 @@
     "new_site": 0.35777777777777775,
     "new_site_A_vs_B": 0.5383333333333333
    },
-   "Anchor transform + adversary (proposed)": {
+   "Anchor transform + adversary": {
     "factual": 0.6427777777777778,
     "counterfactual": 0.5427777777777777,
     "cf_A_vs_B": 0.76,
@@ -769,7 +769,7 @@
     "new_site": 0.3377777777777778,
     "new_site_A_vs_B": 0.5
    },
-   "Anchor transform + adversary (proposed)": {
+   "Anchor transform + adversary": {
     "factual": 0.6538888888888889,
     "counterfactual": 0.5616666666666666,
     "cf_A_vs_B": 0.7933333333333333,
@@ -825,7 +825,7 @@
     "new_site": 0.35555555555555557,
     "new_site_A_vs_B": 0.5333333333333333
    },
-   "Anchor transform + adversary (proposed)": {
+   "Anchor transform + adversary": {
     "factual": 0.6472222222222223,
     "counterfactual": 0.5783333333333334,
     "cf_A_vs_B": 0.7883333333333333,
@@ -881,7 +881,7 @@
     "new_site": 0.34,
     "new_site_A_vs_B": 0.505
    },
-   "Anchor transform + adversary (proposed)": {
+   "Anchor transform + adversary": {
     "factual": 0.6433333333333334,
     "counterfactual": 0.6150000000000001,
     "cf_A_vs_B": 0.8116666666666666,
@@ -937,7 +937,7 @@
     "new_site": 0.5222222222222221,
     "new_site_A_vs_B": 0.595
    },
-   "Anchor transform + adversary (proposed)": {
+   "Anchor transform + adversary": {
     "factual": 0.6311111111111112,
     "counterfactual": 0.5883333333333334,
     "cf_A_vs_B": 0.8016666666666667,
@@ -993,7 +993,7 @@
     "new_site": 0.5622222222222223,
     "new_site_A_vs_B": 0.7716666666666667
    },
-   "Anchor transform + adversary (proposed)": {
+   "Anchor transform + adversary": {
     "factual": 0.6138888888888888,
     "counterfactual": 0.5555555555555555,
     "cf_A_vs_B": 0.7316666666666667,
@@ -1049,7 +1049,7 @@
     "new_site": 0.47222222222222227,
     "new_site_A_vs_B": 0.6766666666666666
    },
-   "Anchor transform + adversary (proposed)": {
+   "Anchor transform + adversary": {
     "factual": 0.6266666666666667,
     "counterfactual": 0.5766666666666667,
     "cf_A_vs_B": 0.8,
@@ -1105,7 +1105,7 @@
     "new_site": 0.34888888888888886,
     "new_site_A_vs_B": 0.5133333333333333
    },
-   "Anchor transform + adversary (proposed)": {
+   "Anchor transform + adversary": {
     "factual": 0.6822222222222223,
     "counterfactual": 0.5355555555555556,
     "cf_A_vs_B": 0.7616666666666667,

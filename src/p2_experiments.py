@@ -1,16 +1,10 @@
-"""Frozen ResNet-18 features, learning curve, allocation validation, cycle-test calibration and external source.
+"""Additional experiments: frozen ResNet-18 features, learning curve, allocation, cycle-test calibration.
 
-  python p2_experiments.py r18       frozen ImageNet ResNet-18 features of the same 224x224 radiographs used end to end,
-                                     run through the frozen-feature pipeline (natural pool, 10 replicates; constructed
-                                     confounding, 5 replicates, same splits as e2e_cxr.py): same backbone, frozen vs fine-tuned.
-  python p2_experiments.py curve     end-to-end ERM on the natural pool for 10 epochs: validation and test AUC per epoch.
-  python p2_experiments.py alloc     (a) greedy allocation versus the continuous convex optimum (certificate of the gap);
-                                     (b) reservoir validation: samples actually drawn from a held-out reservoir by each
-                                     strategy, and the empirical error of the disease contrast compared with the prediction.
-  python p2_experiments.py cyclecal  cycle test calibrated by a residual bootstrap that resamples patients within sites
-                                     and re-estimates the whole procedure; effect size independent of sample size.
-  python p2_experiments.py external  HAM10000 to an unseen acquisition source (ISIC 2018 test, source 'external').
-"""
+  python p2_experiments.py r18       frozen ResNet-18 features of the radiographs used end to end
+  python p2_experiments.py curve     validation and test AUC per epoch (natural pool)
+  python p2_experiments.py alloc     greedy versus continuous allocation; validation on a held-out reservoir
+  python p2_experiments.py cyclecal  cycle test with a patient-level bootstrap reference
+  python p2_experiments.py external  HAM10000 to an unseen acquisition source"""
 from config import CAMELYON_METADATA, DATA_ROOT, DATASETS_DIR  # noqa: E402,F401
 import os
 import sys
@@ -54,7 +48,7 @@ def heads(Xtr, ytr, Str, Xte, Ste):
     return out
 
 
-# ------------------------------------------------------------------ same backbone: frozen ResNet-18
+# same backbone: frozen ResNet-18
 def run_r18():
     import torch
     import torchvision
@@ -126,7 +120,7 @@ def run_r18():
             print(f"  natural, {k} minus ComBat, {name}: {d.mean():+5.2f} (p={2 * tdist.sf(abs(d.mean()) / se, len(d) - 1):.2g})")
 
 
-# ------------------------------------------------------------------ convergence curve
+# convergence curve
 def run_curve():
     import torch
     import torch.nn.functional as Fn
@@ -172,7 +166,7 @@ def run_curve():
         print(f"{ep:5d} {100 * roc_auc_score(Y[val_idx], sv):24.1f} {100 * roc_auc_score(Y[te_idx], st_):12.1f} {100 * w:19.1f}", flush=True)
 
 
-# ------------------------------------------------------------------ allocation: certificate and reservoir validation
+# allocation: certificate and reservoir validation
 def laplacian(counts, sites):
     idx = {("c", 0): 0, ("c", 1): 1, **{("s", s): 2 + i for i, s in enumerate(sites)}}
     L = np.zeros((len(idx), len(idx)))
@@ -291,7 +285,7 @@ def run_alloc():
                   f"predicted (R_subset - R_full) relative {np.mean(pred[k]) / np.mean(pred['proportional']):.2f}")
 
 
-# ------------------------------------------------------------------ cycle test with a structure-preserving bootstrap
+# cycle test with a structure-preserving bootstrap
 def cycle_T(Z, Y, S, sites):
     cells, means, L, ns = [], [], [], []
     for s in sites:
@@ -367,7 +361,7 @@ def run_cyclecal(B=200):
           "size that does not grow with sample size (lambda: statistic minus its bootstrap null mean).")
 
 
-# ------------------------------------------------------------------ external site (ISIC 2018 'external' source)
+# external site (ISIC 2018 'external' source)
 def run_external(reps=20):
     X0, Y, S, G = load_npz("ham10000")
     z = np.load(f"{DIR}/isic2018_test.npz", allow_pickle=True)

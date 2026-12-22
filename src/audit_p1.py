@@ -1,16 +1,8 @@
-"""Audits of the frozen-feature pipeline: ComBat at inference, patient-level design checks and pooled-AUC decomposition.
+"""Checks of the frozen-feature pipeline.
 
-  python audit_p1.py combat     ComBat at inference: (i) what the trained estimates contain, (ii) the test transform uses
-                                no test diagnosis (invariance under permutation of test labels), (iii) frozen-feature
-                                comparison of three ComBat variants on NIH/CheXpert (natural pool and constructed
-                                confounding): empirical Bayes (as in the paper), no empirical Bayes, and location-only
-                                without empirical Bayes (the estimator covered by Theorem 1).
-  python audit_p1.py patients   effective sample size 1/R_eff computed on samples (images/patches) and on independent
-                                units (patients, lesions or participants) per class-site cell.
-  python audit_p1.py auc        decomposition of the pooled AUC on the natural NIH/CheXpert and HAM10000 pools:
-                                within-site pairs, cross-site pairs, a predictor using the site only, and a test set
-                                resampled to equal prevalence across sites.
-"""
+  python audit_p1.py combat     ComBat at inference uses no test label; ComBat variants on NIH/CheXpert
+  python audit_p1.py patients   effective sample size on samples and on independent units
+  python audit_p1.py auc        decomposition of the pooled AUC (within-site, cross-site, site-only predictor)"""
 from config import CAMELYON_METADATA, DATA_ROOT, DATASETS_DIR  # noqa: E402,F401
 import sys
 import warnings
@@ -29,7 +21,7 @@ if len(sys.argv) > 2:
     DIR = sys.argv[2].rstrip("/")
 
 
-# ------------------------------------------------------------------ data
+# data
 def load_cxr():
     parts = []
     for name, site in (("nih_cxr", "NIH"), ("chexpert", "CheXpert")):
@@ -61,7 +53,7 @@ def sqrtm(C, p):
     return V @ np.diag(np.clip(w, 1e-8, None) ** p) @ V.T
 
 
-# ------------------------------------------------------------------ ComBat: fit and test-time transform
+# ComBat: fit and test-time transform
 def combat_fit(Xtr, ytr, Str, eb=True, mean_only=False):
     from neuroCombat import neuroCombat
     with warnings.catch_warnings():
@@ -149,7 +141,7 @@ def audit_combat():
     _ = base
 
 
-# ------------------------------------------------------------------ patient-level design audit
+# patient-level design audit
 def r_eff(counts):
     sites = sorted({s for _, s in counts})
     idx = {("c", 0): 0, ("c", 1): 1, **{("s", s): 2 + i for i, s in enumerate(sites)}}
@@ -185,7 +177,7 @@ def audit_patients():
     print("\nn_eff = 1/R_eff; efficiency = n_eff divided by its upper bound nA*nB/(nA+nB) (Corollary 1, revised).")
 
 
-# ------------------------------------------------------------------ AUC decomposition on natural pools
+# AUC decomposition on natural pools
 def decompose(y, sc, site):
     pos, neg = np.where(y == 1)[0], np.where(y == 0)[0]
     same = site[pos][:, None] == site[neg][None, :]

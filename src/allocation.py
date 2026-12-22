@@ -1,14 +1,10 @@
-"""Allocation of additional samples to class-site cells (design planning).
+"""Allocation of additional samples to class-site cells.
 
-Given current cell counts and a budget of B additional samples, choose how many to add to each class-site cell so as
-to minimize the effective resistance between the two disease classes, i.e. the variance of the disease contrast
-(Theorem 1). R_eff is convex in the conductances (Ghosh et al., 2008); the marginal value of one sample in cell e is
-the squared potential drop across e for a unit current between the two classes. Allocation: greedy in 200 increments
-using exact gains (near-optimal for this convex problem). Compared with: uniform over cells, proportional to current
-counts, and everything to the smallest cell. Metric: effective sample size 1/R_eff.
+Greedy allocation minimizing the effective resistance between the two disease classes, compared with uniform,
+proportional and smallest-cell allocation. Metric: effective sample size 1/R_eff.
 
-Usage: python allocation.py [datasets_dir]      (or --demo to run on the HAM10000 and NIH/CheXpert counts only)
-"""
+  python allocation.py [datasets_dir]
+  python allocation.py --demo"""
 from config import CAMELYON_METADATA, DATA_ROOT, DATASETS_DIR  # noqa: E402,F401
 import sys
 

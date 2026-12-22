@@ -1,21 +1,12 @@
-"""Anchor-Referenced Batch Normalization (AR-BN) for multi-site training under class-site confounding.
+"""Anchor-referenced batch normalization (AR-BN) for end-to-end training on NIH and CheXpert.
 
-Every BatchNorm layer of an ImageNet-pretrained ResNet-18 is replaced by a site-aware layer that normalizes all
-images of a site with statistics computed ONLY on that site's anchor (shared-class) images, then applies a shared
-affine transform. The site correction is therefore estimated where the class-site graph identifies it (anchors),
-propagated to every class of the site, and applied at every depth during training. Combined with cell-balanced
-batches (equal numbers per class-site cell), which train on the balanced design and remove prevalence cues.
+Each BatchNorm layer normalizes the images of a site with statistics of that site's anchor (shared-class) images.
+Results are written to the result files of e2e_cxr.py (same splits and seeds).
 
-Methods written to the same result files as e2e_cxr.py (same splits and seeds, so comparisons are paired):
-  "AR-BN + balanced cells (proposed)", "AR-BN", "Domain-specific BN (all samples)", "Balanced cells, standard BN".
-AR-BN needs anchors at every training site: with no bridge it is not estimable and is recorded as such.
-
-Usage (in the folder of e2e_cxr.py, semireal_cxr.py and cxr224.npy):
   python e2e_arbn.py --exp selftest
-  python e2e_arbn.py --exp constructed        # about 6 h
-  python e2e_arbn.py --exp natural            # about 4 h
-  python e2e_arbn.py --summary                # paired comparison with ERM and ComBat on learned features
-"""
+  python e2e_arbn.py --exp constructed
+  python e2e_arbn.py --exp natural
+  python e2e_arbn.py --summary"""
 import argparse
 import json
 import os
@@ -35,7 +26,7 @@ ap.add_argument("--cache", default="cxr224.npy")
 ap.add_argument("--methods", default="all")
 ap.add_argument("--summary", action="store_true")
 args = ap.parse_args()
-PROPOSED = "AR-BN + balanced cells (proposed)"
+PROPOSED = "AR-BN + balanced cells"
 METHODS = [PROPOSED, "AR-BN", "Domain-specific BN (all samples)", "Balanced cells, standard BN"]
 
 if args.summary:

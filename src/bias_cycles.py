@@ -1,17 +1,7 @@
-"""Misspecification bias and its detectability on the class-site graph.
+"""Misspecification bias and its detectability on the class-site graph (simulation).
 
-Model: x = mu_c + delta_d + b_(c,d) + noise, where b_(c,d) is a class-by-site interaction (departure from the additive
-model). Site effects are estimated jointly by weighted least squares on cell means (conductance = sample count).
-
-Predictions tested:
-  P1. Bias of the estimated site contrast delta_u - delta_v equals sum_e i_e * b_e, where i is the unit electrical
-      current between u and v in the bipartite graph (exact in expectation).
-  P2. The weighted residual of the fit (cycle inconsistency) follows chi2 with D * (number of independent cycles)
-      degrees of freedom under the additive model; it is identically zero on a tree, so no interaction is ever
-      detectable on an acyclic graph, whatever the bias.
-  P3. On graphs with cycles, the test detects interactions, with power increasing with their size and the number
-      of independent cycles.
-"""
+Model: x = mu_c + delta_d + b_cd + noise. Checks that the bias of a site contrast equals the sum of the unit current
+times b over the edges, that the cycle statistic is zero on trees, and its power on graphs with cycles."""
 import json
 import sys
 

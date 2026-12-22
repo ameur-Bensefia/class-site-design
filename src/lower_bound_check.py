@@ -65,7 +65,7 @@ while designs < 60:
         est["WLS (paper)"].append(w_wls @ m); est["Unweighted LS"].append(w_ols @ m); est["Shortest path"].append(w_sp @ m)
     for k in ratios:
         a = np.array(est[k])
-        assert abs(a.mean() - truth) < 6 * a.std() / np.sqrt(len(a)) + 1e-9, (k, a.mean(), truth)   # unbiased
+        assert abs(a.mean() - truth) < 6 * a.std() / np.sqrt(len(a)) + 1e-9, (k, a.mean(), truth) 
         ratios[k].append(a.var(ddof=1) / R)
     designs += 1
 print(f"{designs} random connected designs, 3,000 replicates each; ratio = empirical variance / bound sigma^2 R_eff")

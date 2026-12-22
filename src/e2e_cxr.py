@@ -1,19 +1,13 @@
-"""End-to-end experiments on NIH and CheXpert: an ImageNet-pretrained ResNet-18 fine-tuned on 224x224 radiographs.
+"""End-to-end experiments on NIH and CheXpert (ResNet-18 fine-tuned on 224x224 radiographs).
 
-E1 (--exp constructed): effusion from NIH only in training, no-finding from CheXpert plus a bridge of NIH no-finding
-   images; test on held-out CheXpert patients (same patient-wise splits and seeds as semireal_cxr.py).
-E2 (--exp natural): the natural pool (both classes, both hospitals); pooled vs within-hospital test AUC.
-Methods trained end to end: ERM, DANN (gradient-reversal site adversary) and, for E1, FOND (authors' loss, default
-hyperparameters). Post-hoc on the learned ERM features: logistic head without harmonization, ComBat (diagnosis
-covariate), anchor centring and anchor-referenced CORAL (anchors: no-finding images of each hospital).
-Results are appended to results_e2e_es_<exp>.jsonl (early stopping); finished configurations are skipped, so runs can be resumed.
+constructed: effusion from NIH only in training, a bridge of NIH no-finding images, test on CheXpert patients.
+natural: both classes at both hospitals; pooled and within-hospital test AUC.
+Methods: ERM, DANN, FOND, and post-hoc corrections of the learned features. Finished runs are skipped on restart.
 
-Usage:
-  python e2e_cxr.py --exp selftest                  # 2-3 minutes: tiny subsets, checks the whole pipeline
-  python e2e_cxr.py --exp constructed               # E1 (several hours)
-  python e2e_cxr.py --exp natural                   # E2
-  python e2e_cxr.py --summary                       # print the tables from the result files
-"""
+  python e2e_cxr.py --exp selftest
+  python e2e_cxr.py --exp constructed
+  python e2e_cxr.py --exp natural
+  python e2e_cxr.py --summary"""
 import argparse
 import json
 import os

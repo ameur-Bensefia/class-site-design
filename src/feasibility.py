@@ -16,7 +16,7 @@ D, DC, DS, HID = 32, 8, 8, 64
 CLASSES = ["C", "A", "B"]
 
 
-# ------------------------------------------------------------------ data generator
+# data generator
 class World:
     """Fixed generative mechanism; site style is shared across classes (the identifiability assumption)."""
 
@@ -51,7 +51,7 @@ def build(world, design, sites, n):
     return np.vstack(X), np.array(y), np.array(s)
 
 
-# ------------------------------------------------------------------ identifiability criterion (graph)
+# identifiability criterion (graph)
 def identifiable_pairs(design):
     """Class pairs connected in the bipartite class-site graph (union-find over classes sharing a site)."""
     parent = {c: c for c in CLASSES}
@@ -67,7 +67,7 @@ def identifiable_pairs(design):
     return {f"{a}-{b}": find(a) == find(b) for a, b in combinations(present, 2)}
 
 
-# ------------------------------------------------------------------ small network with gradient reversal (numpy)
+# small network with gradient reversal (numpy)
 def softmax(z):
     z = z - z.max(1, keepdims=True)
     e = np.exp(z)
@@ -117,7 +117,7 @@ class Net:
         dPre = dH * (1 - H ** 2)
         g["W1"], g["b1"] = X.T @ dPre, dPre.sum(0)
         self.t += 1
-        for k in self.p:                                            # Adam
+        for k in self.p:                                          
             gk = g[k] + (wd * self.p[k] if k.startswith("W") else 0)
             self.m[k] = 0.9 * self.m[k] + 0.1 * gk
             self.v[k] = 0.999 * self.v[k] + 0.001 * gk ** 2
@@ -133,7 +133,7 @@ def train_net(rng, X, y, s, adv="none", lam=1.0, iters=1500):
     return net
 
 
-# ------------------------------------------------------------------ harmonization transforms
+# harmonization transforms
 def anchor_standardize(X, s, y, ref_stats=None, anchor_mask=None):
     """Control-anchored transform: per site, standardize by the mean and covariance of its anchors (controls),
     then map to the reference anchor distribution. Applied to every sample of the site (propagation)."""
@@ -163,7 +163,7 @@ def site_residualize(X, s):
     return out
 
 
-# ------------------------------------------------------------------ evaluation
+# evaluation
 def balanced_acc(y, p, classes=(0, 1, 2)):
     return float(np.mean([np.mean(p[y == c] == c) for c in classes if (y == c).any()]))
 
@@ -241,7 +241,7 @@ def run(seed, scenario, n_anchor_new=50, n_anchor_train=300):
                 tr, _ = anchor_standardize(Xa_d, sa_d, np.zeros(len(sa_d), int), ref_stats=ref, anchor_mask=mask)
                 out[s == d] = tr[len(ref_X):]
             return out
-        score("Anchor transform + adversary (proposed)", anz.logits, anchor_tf)
+        score("Anchor transform + adversary", anz.logits, anchor_tf)
     ora = train_net(rng, Xo, yo, so)
     score("Oracle (unconfounded training)", ora.logits)
     return res

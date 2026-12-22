@@ -1,13 +1,9 @@
-"""Prepare the datasets used in the experiments: select the cohorts, extract the representations and save one .npz
-file per dataset (X, y, group, sample_id, site, paths), which the analysis scripts in src/ read.
+"""Select the cohorts, extract the representations and write one .npz file per dataset.
 
-Usage:
-    python prepare_datasets.py --root /path/to/raw/datasets --out /path/to/prepared [--cache /path/to/cache] [names ...]
+  python prepare_datasets.py --root /path/to/raw --out /path/to/prepared [--cache DIR] [names ...]
 
-names: any of nih_cxr, chexpert, ham10000, ptbxl, abide (default: all). Image datasets are embedded with a frozen
-ImageNet ResNet-50 (IMAGENET1K_V2; resize 256, center crop 224, ImageNet normalization); a GPU or Apple MPS device is
-used when available. The inclusion rules are those described in the papers (Supplemental Table S1).
-"""
+names: nih_cxr, chexpert, ham10000, ptbxl, abide (default: all). Images are embedded with a frozen ImageNet
+ResNet-50 (resize 256, center crop 224). Inclusion rules: Supplementary Table S1."""
 import argparse
 import os
 import sys

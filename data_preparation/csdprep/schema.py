@@ -19,7 +19,7 @@ class Dataset:
     sample_id: np.ndarray              # unique sample identifier (str)
     site: np.ndarray | None = None     # acquisition site / source (str)
     confounders: pd.DataFrame | None = None
-    paths: np.ndarray | None = None    # raw files, for duplicate search (A3)
+    paths: np.ndarray | None = None    # raw files, for duplicate search
     task: str = ""
     notes: dict = field(default_factory=dict)
 

@@ -1,11 +1,8 @@
-"""Semi-real test of disease-site separation on chest radiographs (NIH ChestX-ray14 and CheXpert).
+"""Stress test on NIH and CheXpert: effusion from NIH only in training, a bridge of NIH no-finding images.
 
-Induced confounding: in training, pleural effusion (EFF) comes only from NIH; 'no finding' (NF) comes from both
-hospitals, with a variable number of NIH NF images as the bridge. Test: EFF and NF from CheXpert patients, a hospital
-where training contained only NF. Splits are by patient within each hospital. Metric: AUC (threshold-free).
+Test on CheXpert patients; split by patient; metric AUC.
 
-Usage: python semireal_cxr.py [datasets_dir] [replicates]
-"""
+  python semireal_cxr.py [datasets_dir] [replicates]"""
 from config import CAMELYON_METADATA, DATA_ROOT, DATASETS_DIR  # noqa: E402,F401
 import json
 import sys

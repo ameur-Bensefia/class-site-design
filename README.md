@@ -3,7 +3,7 @@
 Code for two studies on multi-site medical AI:
 
 1. **Data source identity can inflate the pooled AUC of chest radiograph AI models** (paper 1).
-2. **Before training: a graph-based design check for multi-site medical AI studies** (paper 2).
+2. **Separating disease from site in multi-site medical data: a design-based approach** (paper 2).
 
 When a disease is collected at different rates by different hospitals, scanners or datasets, a model can learn the
 source instead of the disease. Both studies represent a multi-site design as a bipartite graph linking each class to
@@ -32,7 +32,7 @@ class-site-design/
 ├── README.md
 ├── LICENSE
 ├── requirements.txt
-├── examples/                  case counts of the NIH + CheXpert and HAM10000 designs
+├── examples/                  case counts of the NIH + CheXpert, HAM10000 and ISIC 2019 designs
 ├── data_preparation/
 │   ├── prepare_datasets.py    builds one .npz file per dataset (cohort selection and representations)
 │   └── csdprep/               dataset adapters (NIH ChestX-ray14, CheXpert, HAM10000, PTB-XL, ABIDE) and feature extraction
@@ -41,7 +41,8 @@ class-site-design/
     ├── designcheck.py         stand-alone design check
     ├── *.py                   analysis scripts (see the tables below)
     ├── *.json, *.jsonl, *.csv results of the runs reported in the papers
-    └── scores_e2e_es/         per-image test scores of the fine-tuned models (used by e2e_decompose.py)
+    ├── scores_e2e_es/         per-image test scores of the fine-tuned models (used by e2e_decompose.py)
+    └── isic2019/              ISIC 2019 preparation, end-to-end training and per-run results (paper 2, Table 5)
 ```
 
 ## Installation
@@ -80,7 +81,7 @@ python cohort_funnel.py          # verifies the inclusion rules and reports the 
 python cache_cxr.py              # 224 x 224 radiograph cache for end-to-end training (about 2 GB)
 ```
 
-The inclusion rules (Supplemental Table S1 of paper 2) are: NIH ChestX-ray14, effusion (other findings allowed) versus
+The inclusion rules (Supplementary Table S1 of paper 2) are: NIH ChestX-ray14, effusion (other findings allowed) versus
 “No Finding”; CheXpert, frontal views, pleural effusion positive versus “No Finding” with uncertain effusion labels
 excluded; whole patients drawn at random with a fixed seed until 20,000 images per dataset; HAM10000, melanoma versus
 nevus; PTB-XL, records whose diagnostic superclass is exactly MI or exactly NORM; ABIDE, autism versus typical control.
@@ -107,14 +108,16 @@ The end-to-end runs take several hours each; the scripts resume after an interru
 
 | Result | Command | Output |
 | --- | --- | --- |
-| Resistance law, nonlinear site effects (Table 2) | `python graph_resistance.py` | `graph_resistance_results.json` |
-| Variance bound on random designs (Table 2) | `python lower_bound_check.py` | printed |
-| Misspecification bias and cycle test in simulation (Table 2) | `python bias_cycles.py` | `bias_cycles_results.json` |
-| Site-swapped classification, bridge size (Table 2) | `python feasibility.py`; `python sweeps.py` | `feasibility_results.json`, `sweeps_results.json` |
-| Real-image stress tests, frozen ResNet-50 (Table 3) | `python semireal_ham.py`; `python semireal_cxr.py`; `python fond_baseline.py ham`; `python fond_baseline.py cxr`; `python corrected_stats.py` | `semireal_*_results.json`, `fond_*_results.json` |
-| Design check of six public sources (Table 4, Fig 2) | `python natural_design_audit.py`; `python audit_p1.py patients`; `python camelyon_units.py` | printed |
-| Cycle test with patient-level bootstrap (Table 5) | `python p2_experiments.py cyclecal` | printed |
-| Allocation, planning and held-out validation (Table 6, Fig 3) | `python allocation.py`; `python p2_experiments.py alloc` | printed |
+| Resistance law, nonlinear site effects (Supplementary Table S2) | `python graph_resistance.py` | `graph_resistance_results.json` |
+| Variance bound on random designs (Supplementary Table S2) | `python lower_bound_check.py` | printed |
+| Misspecification bias and cycle test in simulation (Supplementary Table S2) | `python bias_cycles.py` | `bias_cycles_results.json` |
+| Site-swapped classification, bridge size (Supplementary Table S2) | `python feasibility.py`; `python sweeps.py` | `feasibility_results.json`, `sweeps_results.json` |
+| Real-image stress tests, frozen ResNet-50 (Table 2, Supplementary Table S3) | `python semireal_ham.py`; `python semireal_cxr.py`; `python fond_baseline.py ham`; `python fond_baseline.py cxr`; `python corrected_stats.py` | `semireal_*_results.json`, `fond_*_results.json` |
+| Design check of six public sources (Table 3, Fig 2) | `python natural_design_audit.py`; `python audit_p1.py patients`; `python camelyon_units.py` | printed |
+| Cycle test with patient-level bootstrap (Supplementary Table S5) | `python p2_experiments.py cyclecal` | printed |
+| Allocation, planning and held-out validation (Fig 3, Table 4, Supplementary Tables S6 and S7) | `python allocation.py`; `python p2_experiments.py alloc` | printed |
+| Design check of the eight-class ISIC 2019 design (Section 4.3, Supplementary Table S4) | `python designcheck.py ../examples/isic2019_lesions.csv`; `python designcheck.py ../examples/isic2019_images.csv` | printed |
+| End-to-end training on ISIC 2019 (Table 5, Supplementary Table S8) | see `src/isic2019/README.md` (`prepare_isic2019.py`, `pilot.py`, `summarize.py`) | `src/isic2019/results/*.jsonl` |
 
 ## Notes
 

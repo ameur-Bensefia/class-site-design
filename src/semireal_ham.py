@@ -1,12 +1,8 @@
-"""Semi-real test of disease-site separation on HAM10000 (real images, real acquisition sources).
+"""Stress test on HAM10000: melanoma from one acquisition source only in training, nevi from every source.
 
-Induced confounding: in training, melanoma (MEL) comes only from source 'rosendahl'; nevus (NEV) comes from every
-source, with a variable number of NEV at rosendahl (the bridge between the two classes). Test: MEL and NEV from
-'vidir_modern', a source where training contained only nevi (site-swapped test on real data). Images are split by
-lesion. Metric: AUC of MEL vs NEV on the test source (threshold-free), plus balanced accuracy.
+Test on a source where training contained only nevi; split by lesion; metric AUC.
 
-Usage: python semireal_ham.py [path/to/ham10000.npz] [replicates]
-"""
+  python semireal_ham.py [path/to/ham10000.npz] [replicates]"""
 import os
 from config import CAMELYON_METADATA, DATA_ROOT, DATASETS_DIR  # noqa: E402,F401
 import json

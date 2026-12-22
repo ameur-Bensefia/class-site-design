@@ -1,17 +1,11 @@
-"""FOND baseline (Kaai et al., IEEE TPAMI 2025) on the HAM10000 and chest-radiograph semi-real experiments.
+"""FOND baseline (Kaai et al., IEEE TPAMI 2025) on the frozen HAM10000 and chest-radiograph representations.
 
-The FOND objective (masks, weighted supervised-contrastive loss with alpha/beta, fairness loss) is copied from the
-authors' code (src/networks/fond.py, FONDBase.update). The only change is the featurizer: the frozen 128-dimensional
-representations of our experiments replace images, so a small MLP replaces ResNet-18. Splits, seeds, PCA and
-confounded training sets are taken from semireal_ham.py / semireal_cxr.py, so results are paired with the other
-methods. Hyperparameters: 5 draws from the authors' search ranges (first draw = defaults), learning rate range shifted
-for frozen features; selection by balanced accuracy on a 20% validation split of the training sites.
+The FOND objective follows the authors' implementation; a small MLP replaces the image featurizer. Splits, seeds and
+confounded training sets are those of semireal_ham.py and semireal_cxr.py.
 
-Usage:
-  python fond_baseline.py selftest            # quick check that training works (about 1 minute)
-  python fond_baseline.py ham  [replicates]   # HAM10000
-  python fond_baseline.py cxr  [replicates]   # NIH / CheXpert
-"""
+  python fond_baseline.py selftest
+  python fond_baseline.py ham [replicates]
+  python fond_baseline.py cxr [replicates]"""
 import json
 import sys
 
@@ -27,7 +21,7 @@ STEPS, BATCH = 1500, 32
 torch.set_num_threads(max(1, torch.get_num_threads()))
 
 
-# ============================================================ FOND objective (authors' code, unchanged logic)
+# FOND objective (authors' code, unchanged logic)
 class FONDHead(nn.Module):
     def __init__(self, d_in, num_classes, hp, shared_classes):
         super().__init__()
@@ -89,7 +83,7 @@ class FONDHead(nn.Module):
         return (z[:, 1] - z[:, 0]).numpy()
 
 
-# ============================================================ hyperparameters (authors' ranges; lr shifted)
+# hyperparameters (authors' ranges; lr shifted)
 def hparams(draw, rng):
     if draw == 0:
         return dict(temperature=0.07, base_temperature=0.07, xdom_lmbd=1.0, error_lmbd=1.0, xda_alpha=1.0,
@@ -140,7 +134,7 @@ def fond_and_erm(Xtr, ytr, Str, Xte, yte, seed):
                 MLP_ERM=float(roc_auc_score(yte, erm.score(Xte))), FOND_hp=best[1])
 
 
-# ============================================================ same splits as the semi-real scripts
+# same splits as the semi-real scripts
 def split_ham(rep, n_bridge):
     import semireal_ham as H
     rng = np.random.default_rng(100 + rep)

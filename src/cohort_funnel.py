@@ -1,10 +1,7 @@
-"""Reconstruct and verify, from the data themselves, how each cohort was selected: compare the samples retained in the
-.npz files with the original metadata of each release, and report a selection funnel (counts at every step), the
-inclusion rules actually applied, and whether subsampling kept whole patients.
+"""Selection funnel of each cohort, recomputed from the original metadata and the prepared .npz files.
 
-Usage: python cohort_funnel.py [data_root] [datasets_dir]
-Writes cohort_funnel.md and prints the same content.
-"""
+  python cohort_funnel.py [data_root] [datasets_dir]
+Writes cohort_funnel.md."""
 from config import CAMELYON_METADATA, DATA_ROOT, DATASETS_DIR  # noqa: E402,F401
 import os
 import re
@@ -55,7 +52,7 @@ def subsample_check(meta_ids_by_patient, kept_ids, eligible_ids):
     return len(sel_pat), got, tot
 
 
-# ------------------------------------------------------------------ NIH ChestX-ray14
+# NIH ChestX-ray14
 def nih():
     section("NIH ChestX-ray14 (effusion vs no finding)")
     z = npz("nih_cxr")
@@ -91,7 +88,7 @@ def nih():
         f"the selected patients retained ({100 * got / max(tot, 1):.1f}%; 100% = whole patients kept)")
 
 
-# ------------------------------------------------------------------ CheXpert
+# CheXpert
 def chexpert():
     section("CheXpert (pleural effusion vs no finding)")
     z = npz("chexpert")
@@ -138,7 +135,7 @@ def chexpert():
         f"selected patients retained ({100 * got / max(tot, 1):.1f}%)")
 
 
-# ------------------------------------------------------------------ HAM10000
+# HAM10000
 def ham():
     section("HAM10000 (melanoma vs nevus)")
     z = npz("ham10000")
@@ -160,7 +157,7 @@ def ham():
     say(f"- .npz: {len(z['y']):,} samples, label 1 = {int((z['y'] == 1).sum()):,}; sites {pd.Series(z['site']).value_counts().to_dict()}")
 
 
-# ------------------------------------------------------------------ PTB-XL
+# PTB-XL
 def ptbxl():
     section("PTB-XL (myocardial infarction vs normal)")
     z = npz("ptbxl")
@@ -201,7 +198,7 @@ def ptbxl():
         f"label 1 with other superclasses besides MI {int(ks[y == 1].map(lambda x: len(x - {'MI'}) > 0).sum()):,}")
 
 
-# ------------------------------------------------------------------ ABIDE
+# ABIDE
 def abide():
     section("ABIDE I and II (autism vs control)")
     z = npz("abide")

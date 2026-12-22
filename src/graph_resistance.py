@@ -1,15 +1,7 @@
-"""Does the effective resistance of the class-site graph govern how well disease is separated from site?
+"""Effective resistance and the error of site-effect estimates on star and chain designs (simulation).
 
-Several sites; disease A only at the first site, disease B only at the last. Shared classes connect the sites
-either as a star (one class present at every site) or as a chain (each shared class links two neighbouring
-sites). Site effects are estimated jointly on the whole graph by least squares on class-by-site means
-(relative measurements), samples are harmonized, and a classifier is evaluated on a site-swapped test
-(A rendered with the style of B's site and vice versa).
-
-Prediction for an additive site effect with isotropic noise of variance s2 in D dimensions:
-  E || (est. delta_A_site - est. delta_B_site) - (true difference) ||^2 = s2 * D * R_eff(site_A, site_B),
-where R_eff is computed on the bipartite class-site graph with edge conductance n(c, d).
-"""
+Site effects are estimated by least squares on class-by-site means; predicted squared error s2 * D * R_eff.
+Also evaluates a site-swapped classification test after harmonization."""
 import json
 import sys
 from itertools import product

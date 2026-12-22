@@ -1,9 +1,7 @@
-"""Paper 1 (Radiology: AI) — 95% confidence intervals for the pooled-AUC decomposition and cohort demographics.
+"""Paper 1: 95% confidence intervals of the pooled-AUC decomposition and cohort demographics.
 
-Run from src/ (it reuses audit_p1.py and p2_experiments.py):
-    python paper1_ci_demographics.py
-Writes paper1_ci_results.csv and paper1_demographics.txt, and prints both. About 10-20 minutes.
-"""
+  python paper1_ci_demographics.py
+Writes paper1_ci_results.csv and paper1_demographics.txt."""
 from config import CAMELYON_METADATA, DATA_ROOT, DATASETS_DIR  # noqa: E402,F401
 import os
 import sys
@@ -23,7 +21,7 @@ REPS, TEST_FRAC, EQ_DRAWS = 10, 0.3, 30
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 
-# ------------------------------------------------------------------ 1. demographics of the retained cohort
+# 1. demographics of the retained cohort
 def demographics():
     out = []
     z = np.load(os.path.join(DS, "nih_cxr.npz"), allow_pickle=True)
@@ -52,7 +50,7 @@ def demographics():
     return "\n".join(lines)
 
 
-# ------------------------------------------------------------------ 2. pooled-AUC decomposition with CIs
+# 2. pooled-AUC decomposition with CIs
 def decompose(y, s, score):
     pos, neg = y == 1, y == 0
     hosp = np.unique(s)

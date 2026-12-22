@@ -24,7 +24,7 @@ for ds, key in (("ham", "Anchor transform (nevi, Ledoit-Wolf)"), ("cxr", "Anchor
     main = json.load(open(f"semireal_{ds}_results.json"))
     fond = json.load(open(f"fond_{ds}_results.json")) if os.path.exists(f"fond_{ds}_results.json") else None
     get = (lambda o, k: o[k]["auc"]) if ds == "ham" else (lambda o, k: o[k])
-    print(f"\n=== {ds.upper()}: proposed minus reference, AUC points, corrected 95% CI and p-value")
+    print(f"\n=== {ds.upper()}: method minus reference, AUC points, corrected 95% CI and p-value")
     n_blocks = len(main) // REPS
     for b in range(n_blocks):
         g = main[b * REPS:(b + 1) * REPS]
